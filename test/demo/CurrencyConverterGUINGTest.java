@@ -73,6 +73,9 @@ public class CurrencyConverterGUINGTest implements ItemListener {
     private static final ConversionRateQuote[] MOCK_QUOTES 
             = MockExchangeRateProviderNGTest.inventQuotes();
     
+    private static final ExchangeRateProvider HARD_CODED_RATE_PROVIDER 
+            = new HardCodedRateProvider();
+    
     private static final ExchangeRateProvider MOCK_RATE_PROVIDER 
             = new MockExchangeRateProvider(MOCK_QUOTES);
     
@@ -610,8 +613,17 @@ public class CurrencyConverterGUINGTest implements ItemListener {
         assertEquals(actual, expected, message);
     }
         
-    // TODO: Test 0-param constructor sets initial To amount readout
-    
+    @Test
+    public void testZeroParamConstructorSetsInitialToAmountReadout() {
+        CurrencyConverterGUI instance = new CurrencyConverterGUI();
+        MoneyAmount amount = new MoneyAmount(1, EUROS);
+        double rate = HARD_CODED_RATE_PROVIDER.getRate(DOLLARS, EUROS);
+        MoneyAmount converted = amount.times(rate);
+        String expected = converted.toString();
+        String actual = instance.toReadout.getText();
+        assertEquals(actual, expected);
+    }
+        
     // TODO: Test aux constructor sets initial To amount readout
     
     // TODO: Test main constructor sets initial To amount readout
