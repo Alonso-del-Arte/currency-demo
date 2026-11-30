@@ -76,6 +76,9 @@ public class CurrencyConverterGUINGTest implements ItemListener {
     private static final ExchangeRateProvider HARD_CODED_RATE_PROVIDER 
             = new HardCodedRateProvider();
     
+    private static final CurrencyConverter HARD_CODED_CONVERTER 
+            = new CurrencyConverter(HARD_CODED_RATE_PROVIDER);
+    
     private static final ExchangeRateProvider MOCK_RATE_PROVIDER 
             = new MockExchangeRateProvider(MOCK_QUOTES);
     
@@ -502,8 +505,8 @@ public class CurrencyConverterGUINGTest implements ItemListener {
     
     @Test
     public void testAuxConstructorSetsInitialFromAmountField() {
-        CurrencyConverter converter = new CurrencyConverter(MOCK_RATE_PROVIDER);
-        CurrencyConverterGUI instance = new CurrencyConverterGUI(converter);
+        CurrencyConverterGUI instance 
+                = new CurrencyConverterGUI(MOCK_CONVERTER);
         String expected = oneUnitAmountString(DOLLARS);
         String actual = instance.numberFieldFrom.getText();
         assertEquals(actual, expected);
@@ -516,9 +519,8 @@ public class CurrencyConverterGUINGTest implements ItemListener {
         Currency from = CurrencyChooser.chooseCurrency(predicate);
         Currency to = CurrencyChooser.chooseCurrencyOtherThan(from);
         CurrencyPair currencies = new CurrencyPair(from, to);
-        CurrencyConverter converter = new CurrencyConverter(MOCK_RATE_PROVIDER);
         CurrencyConverterGUI instance = new CurrencyConverterGUI(currencies, 
-                converter);
+                MOCK_CONVERTER);
         String expected = oneUnitAmountString(from);
         String actual = instance.numberFieldFrom.getText();
         String message = "Putting one unit of " + from.getDisplayName() + " (" 
@@ -529,10 +531,8 @@ public class CurrencyConverterGUINGTest implements ItemListener {
     @Test
     public void testZeroParamConstructorSetsInitialToAmountField() {
         CurrencyConverterGUI instance = new CurrencyConverterGUI();
-        CurrencyConverter converter 
-                = new CurrencyConverter(new HardCodedRateProvider());
         MoneyAmount source = new MoneyAmount(1, DOLLARS);
-        MoneyAmount converted = converter.convert(source, EUROS);
+        MoneyAmount converted = HARD_CODED_CONVERTER.convert(source, EUROS);
         String expected = converted.toString().replace(EUROS.getSymbol(), "");
         String actual = instance.numberFieldTo.getText();
         String message = "To field should show conversion of " 
@@ -544,10 +544,10 @@ public class CurrencyConverterGUINGTest implements ItemListener {
     
     @Test
     public void testAuxConstructorSetsInitialToAmountField() {
-        CurrencyConverter converter = new CurrencyConverter(MOCK_RATE_PROVIDER);
-        CurrencyConverterGUI instance = new CurrencyConverterGUI(converter);
+        CurrencyConverterGUI instance 
+                = new CurrencyConverterGUI(MOCK_CONVERTER);
         MoneyAmount source = new MoneyAmount(1, DOLLARS);
-        MoneyAmount converted = converter.convert(source, EUROS);
+        MoneyAmount converted = MOCK_CONVERTER.convert(source, EUROS);
         String expected = converted.toString().replace(EUROS.getSymbol(), "");
         String actual = instance.numberFieldTo.getText();
         String message = "To field should show conversion of " 
@@ -563,11 +563,10 @@ public class CurrencyConverterGUINGTest implements ItemListener {
         Currency target = CurrencyChooser.chooseCurrencyOtherThan(currency, 
                 set);
         CurrencyPair currencies = new CurrencyPair(currency, target);
-        CurrencyConverter converter = new CurrencyConverter(MOCK_RATE_PROVIDER);
         CurrencyConverterGUI instance = new CurrencyConverterGUI(currencies, 
-                converter);
+                MOCK_CONVERTER);
         MoneyAmount source = new MoneyAmount(1, currency);
-        MoneyAmount converted = converter.convert(source, target);
+        MoneyAmount converted = MOCK_CONVERTER.convert(source, target);
         String expected = converted.toString().replace(target.getSymbol(), "");
         String actual = instance.numberFieldTo.getText();
         String message = "To field should show conversion of " 
@@ -587,8 +586,8 @@ public class CurrencyConverterGUINGTest implements ItemListener {
     
     @Test
     public void testAuxConstructorSetsInitialFromAmountReadout() {
-        CurrencyConverter converter = new CurrencyConverter(MOCK_RATE_PROVIDER);
-        CurrencyConverterGUI instance = new CurrencyConverterGUI(converter);
+        CurrencyConverterGUI instance 
+                = new CurrencyConverterGUI(MOCK_CONVERTER);
         MoneyAmount amount = new MoneyAmount(1, DOLLARS);
         String expected = amount.toString();
         String actual = instance.fromReadout.getText();
@@ -602,9 +601,8 @@ public class CurrencyConverterGUINGTest implements ItemListener {
         Currency from = CurrencyChooser.chooseCurrency(predicate);
         Currency to = CurrencyChooser.chooseCurrencyOtherThan(from);
         CurrencyPair currencies = new CurrencyPair(from, to);
-        CurrencyConverter converter = new CurrencyConverter(MOCK_RATE_PROVIDER);
         CurrencyConverterGUI instance = new CurrencyConverterGUI(currencies, 
-                converter);
+                MOCK_CONVERTER);
         MoneyAmount amount = new MoneyAmount(1, from);
         String expected = amount.toString();
         String actual = instance.fromReadout.getText();
@@ -626,10 +624,10 @@ public class CurrencyConverterGUINGTest implements ItemListener {
         
     @Test
     public void testAuxConstructorSetsInitialToAmountReadout() {
-        CurrencyConverter converter = new CurrencyConverter(MOCK_RATE_PROVIDER);
-        CurrencyConverterGUI instance = new CurrencyConverterGUI(converter);
+        CurrencyConverterGUI instance 
+                = new CurrencyConverterGUI(MOCK_CONVERTER);
         MoneyAmount amount = new MoneyAmount(1, DOLLARS);
-        MoneyAmount converted = converter.convert(amount, EUROS);
+        MoneyAmount converted = MOCK_CONVERTER.convert(amount, EUROS);
         String expected = converted.toString();
         String actual = instance.toReadout.getText();
         assertEquals(actual, expected);
@@ -642,16 +640,15 @@ public class CurrencyConverterGUINGTest implements ItemListener {
         Currency from = CurrencyChooser.chooseCurrency(predicate);
         Currency to = CurrencyChooser.chooseCurrencyOtherThan(from);
         CurrencyPair currencies = new CurrencyPair(from, to);
-        CurrencyConverter converter = new CurrencyConverter(MOCK_RATE_PROVIDER);
         CurrencyConverterGUI instance = new CurrencyConverterGUI(currencies, 
-                converter);
+                MOCK_CONVERTER);
         MoneyAmount amount = new MoneyAmount(1, from);
-        MoneyAmount converted = converter.convert(amount, to);
+        MoneyAmount converted = MOCK_CONVERTER.convert(amount, to);
         String expected = converted.toString();
         String actual = instance.toReadout.getText();
-        String message = "Converting one unit of " + from.getDisplayName() + " (" 
-                + from.getSymbol() + ") in From field to " + to.getDisplayName() 
-                + " (" + to.getCurrencyCode() + ")";
+        String message = "Converting one unit of " + from.getDisplayName() 
+                + " (" + from.getSymbol() + ") in From field to " 
+                + to.getDisplayName() + " (" + to.getCurrencyCode() + ")";
         assertEquals(actual, expected, message);
     }
             
