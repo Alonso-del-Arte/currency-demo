@@ -624,8 +624,17 @@ public class CurrencyConverterGUINGTest implements ItemListener {
         assertEquals(actual, expected);
     }
         
-    // TODO: Test aux constructor sets initial To amount readout
-    
+    @Test
+    public void testAuxConstructorSetsInitialToAmountReadout() {
+        CurrencyConverter converter = new CurrencyConverter(MOCK_RATE_PROVIDER);
+        CurrencyConverterGUI instance = new CurrencyConverterGUI(converter);
+        MoneyAmount amount = new MoneyAmount(1, DOLLARS);
+        MoneyAmount converted = converter.convert(amount, EUROS);
+        String expected = converted.toString();
+        String actual = instance.toReadout.getText();
+        assertEquals(actual, expected);
+    }
+        
     // TODO: Test main constructor sets initial To amount readout
     
     @Test
