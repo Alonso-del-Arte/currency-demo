@@ -635,8 +635,26 @@ public class CurrencyConverterGUINGTest implements ItemListener {
         assertEquals(actual, expected);
     }
         
-    // TODO: Test main constructor sets initial To amount readout
-    
+    @Test
+    public void testMainConstructorSetsInitialToAmountReadout() {
+        Predicate<Currency> predicate 
+                = cur -> cur.getDefaultFractionDigits() != 2;
+        Currency from = CurrencyChooser.chooseCurrency(predicate);
+        Currency to = CurrencyChooser.chooseCurrencyOtherThan(from);
+        CurrencyPair currencies = new CurrencyPair(from, to);
+        CurrencyConverter converter = new CurrencyConverter(MOCK_RATE_PROVIDER);
+        CurrencyConverterGUI instance = new CurrencyConverterGUI(currencies, 
+                converter);
+        MoneyAmount amount = new MoneyAmount(1, from);
+        MoneyAmount converted = converter.convert(amount, to);
+        String expected = converted.toString();
+        String actual = instance.toReadout.getText();
+        String message = "Converting one unit of " + from.getDisplayName() + " (" 
+                + from.getSymbol() + ") in From field to " + to.getDisplayName() 
+                + " (" + to.getCurrencyCode() + ")";
+        assertEquals(actual, expected, message);
+    }
+            
     @Test
     public void testConstructorRejectsNullCurrencies() {
         String msg = "Null currency pair is not valid";
