@@ -614,9 +614,8 @@ public class CurrencyConverterGUINGTest implements ItemListener {
     @Test
     public void testZeroParamConstructorSetsInitialToAmountReadout() {
         CurrencyConverterGUI instance = new CurrencyConverterGUI();
-        MoneyAmount amount = new MoneyAmount(1, EUROS);
-        double rate = HARD_CODED_RATE_PROVIDER.getRate(DOLLARS, EUROS);
-        MoneyAmount converted = amount.times(rate);
+        MoneyAmount amount = new MoneyAmount(1, DOLLARS);
+        MoneyAmount converted = HARD_CODED_CONVERTER.convert(amount, EUROS);
         String expected = converted.toString();
         String actual = instance.toReadout.getText();
         assertEquals(actual, expected);
