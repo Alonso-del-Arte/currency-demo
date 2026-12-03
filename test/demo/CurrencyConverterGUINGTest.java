@@ -86,7 +86,7 @@ public class CurrencyConverterGUINGTest implements ItemListener {
             = new CurrencyConverter(MOCK_RATE_PROVIDER);
     
     private static final Set<Currency> ALLOWED_CURRENCIES 
-            = MOCK_CONVERTER.getProvider().supportedCurrencies();
+            = MOCK_RATE_PROVIDER.supportedCurrencies();
     
     private static final Comparator<CurrencyWrapper> LETTER_CODE_COMPARATOR 
             = (CurrencyWrapper a, CurrencyWrapper b) 
