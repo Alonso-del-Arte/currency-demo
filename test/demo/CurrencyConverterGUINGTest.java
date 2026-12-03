@@ -164,6 +164,8 @@ public class CurrencyConverterGUINGTest implements ItemListener {
     
     @Test
     public void testGetPairAuxConstructorInstance() {
+        fail("REASSESS AGAIN FOR BRITTLENESS");
+        // ??? FAILED, expected [PKR_ANG] but found [PKR_EUR] ????
         CurrencyConverterGUI instance 
                 = new CurrencyConverterGUI(MOCK_CONVERTER);
         Set<Currency> set = new HashSet<>(ALLOWED_CURRENCIES);
