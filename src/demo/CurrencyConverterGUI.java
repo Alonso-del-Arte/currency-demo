@@ -86,7 +86,7 @@ public class CurrencyConverterGUI extends JFrame implements ActionListener,
     
     JLabel fromReadout = new JLabel();
     
-    JLabel toReadout = new JLabel("SORRY, NOT IMPLEMENTED YET");
+    JLabel toReadout = new JLabel();
     
     private Currency fromCurrency, toCurrency;
     
